@@ -6,6 +6,8 @@
 
 A checkers engine in 4 KB of Python: bitboard move generation, negamax alpha-beta search with iterative deepening to a fixed node budget, a capped transposition table, capture quiescence and a material + piece-square evaluation. It plays the make.fun gauntlet over HTTP and is fully deterministic — no clock, no randomness, no model calls.
 
+The search deepens one ply at a time until the 24,000-node budget is spent, ordering moves by the transposition-table move, captures, crowning and killer moves; the evaluation weights material, advancement, centrality and mobility (a side with no legal move loses, so open steps are worth real points). The readable source is packed into `main.py` with the kit's `makefun compress`.
+
 ## Run it
 
 ```sh
